@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 关于我们</title>
+    <meta name="description" content="关于我们页面，介绍网站的背景和使命">
+    <meta name="keywords" content="程序员,关于我们,背景,使命">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+    
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link active">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <h2>关于我们</h2>
+            
+            <div style="margin: 40px 0;">
+                <div style="display: flex; align-items: center; margin-bottom: 40px;">
+                    <img src="../img/logo/程序员小店.png" alt="程序员的小店Logo" style="width: 200px; height: 200px; margin-right: 40px; border-radius: 50%;">
+                    <div>
+                        <h3>我们的使命</h3>
+                        <p>为程序员提供优质、实用的商品和服务，让编程生活更加美好。</p>
+                        <p>我们深知程序员的需求和喜好，因此精心挑选了各类适合程序员的产品，从硬件设备到软件工具，从技术书籍到周边产品，应有尽有。</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>我们的优势</h3>
+                    <div class="grid-container">
+                        <div class="grid-item">
+                            <h4>专业选择</h4>
+                            <p>我们的团队由程序员组成，深知什么是真正实用的产品。</p>
+                        </div>
+                        <div class="grid-item">
+                            <h4>优质服务</h4>
+                            <p>我们提供贴心的服务，让您的购物体验更加愉快。</p>
+                        </div>
+                        <div class="grid-item">
+                            <h4>合理价格</h4>
+                            <p>我们确保产品价格合理，性价比高。</p>
+                        </div>
+                        <div class="grid-item">
+                            <h4>快速配送</h4>
+                            <p>我们与可靠的物流合作，确保您尽快收到商品。</p>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

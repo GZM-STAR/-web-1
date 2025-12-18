@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 商品列表</title>
+    <meta name="description" content="程序员的小店，提供各类编程相关商品">
+    <meta name="keywords" content="程序员,编程,商品,硬件,软件,书籍">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+    
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link active">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <h2>商品列表</h2>
+            <p>为程序员精选的优质商品</p>
+        </section>
+
+        <!-- 实时销量 -->
+        <section class="container">
+            <div class="sales-counter" data-target="12345">0</div>
+            <p>累计销量</p>
+        </section>
+
+        <!-- 硬件设备分类 -->
+        <section id="hardware" class="container">
+            <h3>硬件设备</h3>
+            <div class="grid">
+                <div class="card">
+                    <img src="../img/商品列表/机械键盘.png" alt="机械键盘" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">机械键盘</h4>
+                        <p class="card-price">¥299.00</p>
+                        <p>cherry轴机械键盘，编程利器</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=1" class="btn">查看详情</a>
+                            <a href="cart.html?id=1" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/编程鼠标.png" alt="编程鼠标" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">编程鼠标</h4>
+                        <p class="card-price">¥199.00</p>
+                        <p>多按键编程鼠标，提高工作效率</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=2" class="btn">查看详情</a>
+                            <a href="cart.html?id=2" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/4K显示器.png" alt="4K显示器" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">4K显示器</h4>
+                        <p class="card-price">¥2999.00</p>
+                        <p>高分辨率显示器，代码更清晰</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=3" class="btn">查看详情</a>
+                            <a href="cart.html?id=3" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/编程笔记本.png" alt="编程笔记本" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">编程笔记本</h4>
+                        <p class="card-price">¥8999.00</p>
+                        <p>高性能笔记本，适合编程开发</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=4" class="btn">查看详情</a>
+                            <a href="cart.html?id=4" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 软件工具分类 -->
+        <section id="software" class="container">
+            <h3>软件工具</h3>
+            <div class="grid">
+                <div class="card">
+                    <img src="../img/商品列表/专业IDE.png" alt="专业IDE" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">专业IDE</h4>
+                        <p class="card-price">¥1999.00</p>
+                        <p>全功能集成开发环境</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=5" class="btn">查看详情</a>
+                            <a href="cart.html?id=5" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/VPN.png" alt="VPN服务" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">VPN服务</h4>
+                        <p class="card-price">¥99.00/年</p>
+                        <p>高速稳定的VPN服务</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=6" class="btn">查看详情</a>
+                            <a href="cart.html?id=6" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/云存储.png" alt="云存储" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">云存储</h4>
+                        <p class="card-price">¥199.00/年</p>
+                        <p>大容量云存储服务</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=7" class="btn">查看详情</a>
+                            <a href="cart.html?id=7" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/协作工具.png" alt="协作工具" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">协作工具</h4>
+                        <p class="card-price">¥299.00/年</p>
+                        <p>团队协作开发工具</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=8" class="btn">查看详情</a>
+                            <a href="cart.html?id=8" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术书籍分类 -->
+        <section id="books" class="container">
+            <h3>技术书籍</h3>
+            <div class="grid">
+                <div class="card">
+                    <img src="../img/商品列表/JavaScript权威指南.png" alt="JavaScript权威指南" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">JavaScript权威指南</h4>
+                        <p class="card-price">¥89.00</p>
+                        <p>JavaScript经典著作</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=9" class="btn">查看详情</a>
+                            <a href="cart.html?id=9" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/Python从入门到精通.png" alt="Python编程从入门到精通" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">Python编程从入门到精通</h4>
+                        <p class="card-price">¥69.00</p>
+                        <p>Python入门经典书籍</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=10" class="btn">查看详情</a>
+                            <a href="cart.html?id=10" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/算法导论.png" alt="算法导论" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">算法导论</h4>
+                        <p class="card-price">¥129.00</p>
+                        <p>算法学习经典教材</p>
+                        <div style="display: flex; gap: 10px;">
+                            <a href="product-detail.html?id=11" class="btn">查看详情</a>
+                            <a href="cart.html?id=11" class="btn btn-cart">加入购物车</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/商品列表/设计模式.png" alt="设计模式" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">设计模式</h4>
+                        <p class="card-price">¥79.00</p>
+                        <p>软件设计模式经典</p>
+                        <a href="product-detail.html?id=12" class="btn">查看详情</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

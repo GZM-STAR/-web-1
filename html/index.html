@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 首页</title>
+    <meta name="description" content="程序员的小店，提供各类编程相关商品和服务">
+    <meta name="keywords" content="程序员,编程,商品,技术博客,下载">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+    
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <!-- 图片轮播 -->
+        <section class="slider">
+            <div class="slide active">
+                <img src="../img/首页/程序员的小店.png" alt="欢迎来到程序员的小店" onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x600?text=欢迎来到程序员的小店'">
+            </div>
+            <div class="slide">
+                <img src="../img/首页/最新技术书籍.png" alt="最新技术书籍" onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x600?text=最新技术书籍'">
+            </div>
+            <div class="slide">
+                <img src="../img/首页/编程工具推荐.png" alt="编程工具推荐" onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x600?text=编程工具推荐'">
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn prev">&lt;</button>
+                <button class="slider-btn next">&gt;</button>
+            </div>
+            <div class="slider-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+            </div>
+        </section>
+
+        <!-- 视频播放器 -->
+        <section class="container">
+            <h2>精选视频</h2>
+            <div class="video-container">
+                <video id="main-video" poster="../img/首页/最新技术书籍.png" controls>
+                    <source src="../media/视频.mp4" type="video/mp4">
+                    您的浏览器不支持HTML5视频播放。
+                </video>
+                <div class="video-controls">
+                    <div class="video-progress-container">
+                        <div class="video-progress"></div>
+                    </div>
+                    <div class="video-controls-bar">
+                        <button class="video-btn" id="play-pause-btn"><i class="fas fa-play"></i></button>
+                        <span class="video-time" id="current-time">0:00</span>
+                        <span class="video-separator">/</span>
+                        <span class="video-time" id="duration">0:00</span>
+                        <div class="volume-container">
+                            <button class="video-btn" id="volume-btn"><i class="fas fa-volume-up"></i></button>
+                            <div class="volume-slider-container">
+                                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+                            </div>
+                        </div>
+                        <button class="video-btn" id="fullscreen-btn"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>编程技术入门教程</h3>
+                    <p>本视频介绍了编程技术的基础知识，适合初学者观看。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 动态GIF展示区 -->
+        <section class="container">
+            <h2>动态展示</h2>
+            <div class="gif-grid">
+                <div class="gif-card">
+                    <img src="https://media.giphy.com/media/3o7aD4K4nfJfOcjVrO/giphy.gif" alt="编程动画1" class="gif-img">
+                    <div class="gif-content">
+                        <h3>代码运行效果</h3>
+                        <p>展示编程代码的实时运行效果</p>
+                    </div>
+                </div>
+                <div class="gif-card">
+                    <img src="https://media.giphy.com/media/xT9IgzoKnwFNmISR8I/giphy.gif" alt="编程动画2" class="gif-img">
+                    <div class="gif-content">
+                        <h3>算法可视化</h3>
+                        <p>直观展示算法的执行过程</p>
+                    </div>
+                </div>
+                <div class="gif-card">
+                    <img src="https://media.giphy.com/media/l0HlNDNw0nK2jV34M/giphy.gif" alt="编程动画3" class="gif-img">
+                    <div class="gif-content">
+                        <h3>数据可视化</h3>
+                        <p>将数据转化为生动的视觉效果</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 商品推荐 -->
+        <section class="container">
+            <h2>热门商品</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="../img/首页/编程键盘.png" alt="机械键盘" class="card-img" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=机械键盘'">
+                    <div class="card-content">
+                        <h3 class="card-title">机械键盘</h3>
+                        <p class="card-price">¥299.00</p>
+                        <a href="product-detail.html?id=1" class="btn">查看详情</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/首页/编程鼠标.png" alt="编程鼠标" class="card-img" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=编程鼠标'">
+                    <div class="card-content">
+                        <h3 class="card-title">编程鼠标</h3>
+                        <p class="card-price">¥199.00</p>
+                        <a href="product-detail.html?id=2" class="btn">查看详情</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/首页/编程书籍.png" alt="技术书籍" class="card-img" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=技术书籍'">
+                    <div class="card-content">
+                        <h3 class="card-title">技术书籍</h3>
+                        <p class="card-price">¥89.00</p>
+                        <a href="product-detail.html?id=3" class="btn">查看详情</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../img/首页/编程T恤.png" alt="编程T恤" class="card-img" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=编程T恤'">
+                    <div class="card-content">
+                        <h3 class="card-title">编程T恤</h3>
+                        <p class="card-price">¥59.00</p>
+                        <a href="product-detail.html?id=4" class="btn">查看详情</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 音乐播放器 -->
+        <div class="music-player" id="music-player">
+            <div class="music-player-content">
+                <div class="music-info">
+                    <img src="../media/mili.jpg" alt="专辑封面" class="album-cover">
+                    <div class="song-info">
+                        <h4 id="current-song-title">编程之歌</h4>
+                        <p id="current-song-artist">程序员乐队</p>
+                    </div>
+                </div>
+                <div class="music-controls">
+                    <button class="music-btn play-btn" id="play-btn"><i class="fas fa-play"></i></button>
+                </div>
+                <div class="music-progress-container">
+                    <div class="music-progress">
+                        <div class="music-progress-bar" id="music-progress-bar"></div>
+                    </div>
+                    <div class="music-time">
+                        <span id="current-song-time">0:00</span>
+                        <span>/</span>
+                        <span id="song-duration">0:00</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="playlist" id="playlist">
+                <h3>播放列表</h3>
+                <ul id="playlist-items">
+                    <li class="playlist-item active" data-index="0">
+                        <span class="playlist-item-title">编程之歌</span>
+                        <span class="playlist-item-artist">程序员乐队</span>
+                    </li>
+                    <li class="playlist-item" data-index="1">
+                        <span class="playlist-item-title">代码交响曲</span>
+                        <span class="playlist-item-artist">开发者乐团</span>
+                    </li>
+                    <li class="playlist-item" data-index="2">
+                        <span class="playlist-item-title">算法旋律</span>
+                        <span class="playlist-item-artist">编程音乐家</span>
+                    </li>
+                    <li class="playlist-item" data-index="3">
+                        <span class="playlist-item-title">world.execute(me)</span>
+                        <span class="playlist-item-artist">Mili</span>
+                    </li>
+                </ul>
+            </div>
+            <!-- 最小化状态下的迷你播放按钮 -->
+            <button class="mini-play-btn" id="mini-play-btn"><i class="fas fa-play"></i></button>
+        </div>
+
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

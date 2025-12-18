@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 技术博客</title>
+    <meta name="description" content="技术博客页面，分享最新的技术文章和教程">
+    <meta name="keywords" content="程序员,技术博客,编程教程,开发经验">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link active">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <h2>技术博客</h2>
+            
+            <div class="grid-container">
+                <div class="grid-item">
+                    <div class="blog-card">
+                        <img src="../img/技术博客/JavaScript性能优化技巧.png" alt="JavaScript性能优化技巧">
+                        <div class="blog-card-content">
+                            <h3><a href="blog-post.html?id=1">JavaScript性能优化技巧</a></h3>
+                            <p>发布日期：2024-05-15 | 阅读量：1234 | 评论数：23</p>
+                            <p>本文介绍了一些实用的JavaScript性能优化技巧，帮助你写出更高效的代码...</p>
+                            <a href="blog-post.html?id=1" class="btn">阅读全文</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-item">
+                    <div class="blog-card">
+                        <img src="../img/技术博客/ReactHooks最佳实践.png" alt="React Hooks最佳实践">
+                        <div class="blog-card-content">
+                            <h3><a href="blog-post.html?id=2">React Hooks最佳实践</a></h3>
+                            <p>发布日期：2024-05-10 | 阅读量：987 | 评论数：18</p>
+                            <p>React Hooks已经成为React开发的标准方式，本文分享一些Hooks的最佳实践...</p>
+                            <a href="blog-post.html?id=2" class="btn">阅读全文</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-item">
+                    <div class="blog-card">
+                        <img src="../img/技术博客/现代css布局技术.png" alt="现代CSS布局技术">
+                        <div class="blog-card-content">
+                            <h3><a href="blog-post.html?id=3">现代CSS布局技术</a></h3>
+                            <p>发布日期：2024-05-05 | 阅读量：1567 | 评论数：32</p>
+                            <p>CSS Grid和Flexbox已经彻底改变了网页布局方式，本文详细介绍这两种技术...</p>
+                            <a href="blog-post.html?id=3" class="btn">阅读全文</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-item">
+                    <div class="blog-card">
+                        <img src="../img/技术博客/Node.js.png" alt="Node.js微服务架构">
+                        <div class="blog-card-content">
+                            <h3><a href="blog-post.html?id=4">Node.js微服务架构</a></h3>
+                            <p>发布日期：2024-04-28 | 阅读量：876 | 评论数：15</p>
+                            <p>微服务架构已经成为现代应用开发的趋势，本文介绍如何使用Node.js构建微服务...</p>
+                            <a href="blog-post.html?id=4" class="btn">阅读全文</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-item">
+                    <div class="blog-card">
+                        <img src="../img/技术博客/Git高级技巧.png" alt="Git高级技巧">
+                        <div class="blog-card-content">
+                            <h3><a href="blog-post.html?id=5">Git高级技巧</a></h3>
+                            <p>发布日期：2024-04-20 | 阅读量：1123 | 评论数：27</p>
+                            <p>Git是程序员必备的版本控制工具，本文分享一些Git的高级技巧和最佳实践...</p>
+                            <a href="blog-post.html?id=5" class="btn">阅读全文</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-item">
+                    <div class="blog-card">
+                        <img src="../img/技术博客/Docker容器化部署.png" alt="Docker容器化部署">
+                        <div class="blog-card-content">
+                            <h3><a href="blog-post.html?id=6">Docker容器化部署</a></h3>
+                            <p>发布日期：2024-04-15 | 阅读量：765 | 评论数：19</p>
+                            <p>Docker已经成为容器化部署的标准，本文介绍如何使用Docker部署应用...</p>
+                            <a href="blog-post.html?id=6" class="btn">阅读全文</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 分页 -->
+            <div style="text-align: center; margin: 40px 0;">
+                <a href="#" class="btn">上一页</a>
+                <a href="#" class="btn">1</a>
+                <a href="#" class="btn">2</a>
+                <a href="#" class="btn">3</a>
+                <a href="#" class="btn">下一页</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

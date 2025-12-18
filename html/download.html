@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 下载专区</title>
+    <meta name="description" content="下载专区页面，提供编程相关的资源下载">
+    <meta name="keywords" content="程序员,下载专区,编程资源,开发工具">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+    <!-- 背景音乐 -->
+    <audio id="background-music" loop>
+        <source src="media/background.ogg" type="audio/ogg">
+        您的浏览器不支持音频元素。
+    </think_never_used_51bce0c785ca2f68081bfa7d91973934>
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <h2>下载专区</h2>
+            <p>提供各种编程相关的资源下载，包括开发工具、代码模板、学习资料等。</p>
+            
+            <div style="margin: 40px 0;">
+                <!-- 开发工具 -->
+                <div class="download-category">
+                    <h3>开发工具</h3>
+                    <div class="download-item">
+                        <div class="download-info">
+                            <h4>VS Code 最新版</h4>
+                            <p>微软推出的免费代码编辑器，支持多种编程语言，拥有丰富的插件生态。</p>
+                            <div class="download-meta">
+                                <span>大小：80MB</span>
+                                <span>格式：.exe</span>
+                                <span>更新：2024-05</span>
+                            </div>
+                        </div>
+                        <div class="download-actions">
+                            <a href="#" class="btn">下载</a>
+                            <a href="#" class="btn btn-secondary">查看详情</a>
+                        </div>
+                    </div>
+                    
+                    <div class="download-item">
+                        <div class="download-info">
+                            <h4>Postman API 测试工具</h4>
+                            <p>功能强大的API测试工具，支持各种HTTP请求，帮助开发者快速测试和调试API。</p>
+                            <div class="download-meta">
+                                <span>大小：120MB</span>
+                                <span>格式：.exe</span>
+                                <span>更新：2024-04</span>
+                            </div>
+                        </div>
+                        <div class="download-actions">
+                            <a href="#" class="btn">下载</a>
+                            <a href="#" class="btn btn-secondary">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 代码模板 -->
+                <div class="download-category">
+                    <h3>代码模板</h3>
+                    <div class="download-item">
+                        <div class="download-info">
+                            <h4>React 项目模板</h4>
+                            <p>基于React的项目模板，包含路由、状态管理、UI组件等常用功能。</p>
+                            <div class="download-meta">
+                                <span>大小：5MB</span>
+                                <span>格式：.zip</span>
+                                <span>更新：2024-05</span>
+                            </div>
+                        </div>
+                        <div class="download-actions">
+                            <a href="#" class="btn">下载</a>
+                            <a href="#" class="btn btn-secondary">查看详情</a>
+                        </div>
+                    </div>
+                    
+                    <div class="download-item">
+                        <div class="download-info">
+                            <h4>Node.js API 模板</h4>
+                            <p>基于Node.js和Express的API项目模板，包含用户认证、数据库连接等功能。</p>
+                            <div class="download-meta">
+                                <span>大小：3MB</span>
+                                <span>格式：.zip</span>
+                                <span>更新：2024-04</span>
+                            </div>
+                        </div>
+                        <div class="download-actions">
+                            <a href="#" class="btn">下载</a>
+                            <a href="#" class="btn btn-secondary">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 学习资料 -->
+                <div class="download-category">
+                    <h3>学习资料</h3>
+                    <div class="download-item">
+                        <div class="download-info">
+                            <h4>JavaScript 学习手册.pdf</h4>
+                            <p>全面的JavaScript学习资料，从基础到高级，适合各个阶段的开发者。</p>
+                            <div class="download-meta">
+                                <span>大小：50MB</span>
+                                <span>格式：.pdf</span>
+                                <span>更新：2024-03</span>
+                            </div>
+                        </div>
+                        <div class="download-actions">
+                            <a href="#" class="btn">下载</a>
+                            <a href="#" class="btn btn-secondary">查看详情</a>
+                        </div>
+                    </div>
+                    
+                    <div class="download-item">
+                        <div class="download-info">
+                            <h4>前端面试题汇总.docx</h4>
+                            <p>最新的前端面试题汇总，包含HTML、CSS、JavaScript、框架等内容。</p>
+                            <div class="download-meta">
+                                <span>大小：10MB</span>
+                                <span>格式：.docx</span>
+                                <span>更新：2024-05</span>
+                            </div>
+                        </div>
+                        <div class="download-actions">
+                            <a href="#" class="btn">下载</a>
+                            <a href="#" class="btn btn-secondary">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

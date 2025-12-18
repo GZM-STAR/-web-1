@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 订单结算</title>
+    <meta name="description" content="订单结算页面，展示订单信息和支付方式选择">
+    <meta name="keywords" content="程序员,订单结算,支付方式,购物">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <h2>订单结算</h2>
+            
+            <div style="display: flex; margin: 40px 0;">
+                <!-- 结算表单 -->
+                <div style="flex: 1; margin-right: 40px;">
+                    <!-- 收货地址 -->
+                    <div class="checkout-section">
+                        <h3>收货地址</h3>
+                        <div class="address-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">收货人姓名 <span class="required">*</span></label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">手机号码 <span class="required">*</span></label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="province">省份 <span class="required">*</span></label>
+                                    <input type="text" id="province" name="province" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">城市 <span class="required">*</span></label>
+                                    <input type="text" id="city" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="district">区县 <span class="required">*</span></label>
+                                    <input type="text" id="district" name="district" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">详细地址 <span class="required">*</span></label>
+                                <input type="text" id="address" name="address" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 支付方式 -->
+                    <div class="checkout-section">
+                        <h3>支付方式</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method">
+                                <input type="radio" id="wechat-pay" name="payment" value="wechat" checked>
+                                <label for="wechat-pay">微信支付</label>
+                            </div>
+                            <div class="payment-method">
+                                <input type="radio" id="alipay" name="payment" value="alipay">
+                                <label for="alipay">支付宝</label>
+                            </div>
+                            <div class="payment-method">
+                                <input type="radio" id="credit-card" name="payment" value="credit-card">
+                                <label for="credit-card">信用卡</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 订单备注 -->
+                    <div class="checkout-section">
+                        <h3>订单备注</h3>
+                        <div class="form-group">
+                            <textarea id="remark" name="remark" rows="3" placeholder="请输入订单备注信息（选填）"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 订单摘要 -->
+                <div style="width: 350px;">
+                    <div class="order-summary">
+                        <h3>订单摘要</h3>
+                        <div class="order-items" id="order-items" style="display: block;"></div>
+                        
+                        <div class="order-total">
+                            <!-- 总价信息已删除 -->
+                        </div>
+                        
+                        <button class="btn btn-checkout" onclick="window.location.href='payment-success.html'">提交订单</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script>
+        // 商品数据
+        const products = {
+            1: {
+                id: 1,
+                name: "机械键盘",
+                image: "../img/商品列表/机械键盘.png",
+                description: "Cherry MX红轴，全键无冲",
+                price: "¥299.00",
+                originalPrice: 299.00
+            },
+            2: {
+                id: 2,
+                name: "编程鼠标",
+                image: "../img/商品列表/编程鼠标.png",
+                description: "多按键编程，自定义宏",
+                price: "¥199.00",
+                originalPrice: 199.00
+            },
+            3: {
+                id: 3,
+                name: "JavaScript权威指南",
+                image: "../img/商品列表/JavaScript权威指南.png",
+                description: "JavaScript经典著作",
+                price: "¥89.00",
+                originalPrice: 89.00
+            },
+            4: {
+                id: 4,
+                name: "4K显示器",
+                image: "../img/商品列表/4K显示器.png",
+                description: "高分辨率显示器，代码更清晰",
+                price: "¥2999.00",
+                originalPrice: 2999.00
+            },
+            5: {
+                id: 5,
+                name: "编程笔记本",
+                image: "../img/商品列表/编程笔记本.png",
+                description: "高性能笔记本，适合编程开发",
+                price: "¥8999.00",
+                originalPrice: 8999.00
+            },
+            6: {
+                id: 6,
+                name: "专业IDE",
+                image: "../img/商品列表/专业IDE.png",
+                description: "全功能集成开发环境",
+                price: "¥1999.00",
+                originalPrice: 1999.00
+            }
+        };
+
+        // 从localStorage获取购物车数据
+        function getCartData() {
+            const cartData = localStorage.getItem('cart');
+            return cartData ? JSON.parse(cartData) : {};
+        }
+
+        // 获取URL参数
+        function getUrlParam(name) {
+            const reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)');
+            const r = window.location.search.substr(1).match(reg);
+            if (r != null) return decodeURIComponent(r[2]);
+            return null;
+        }
+
+        // 渲染订单商品
+        function renderOrderItems() {
+            const cart = getCartData();
+            const orderItemsContainer = document.querySelector('.order-items');
+            const orderTotalContainer = document.querySelector('.order-total');
+            
+            // 清空现有商品
+            orderItemsContainer.innerHTML = '';
+            
+            let total = 0;
+            
+            // 遍历购物车商品
+            Object.keys(cart).forEach(productIdStr => {
+                // 将字符串productId转换为数字，与products对象的键匹配
+                const productId = parseInt(productIdStr);
+                const product = products[productId];
+                if (product) {
+                    const quantity = cart[productIdStr];
+                    const itemTotal = product.originalPrice * quantity;
+                    total += itemTotal;
+                    
+                    // 添加商品到订单
+                    const newOrderItem = document.createElement('div');
+                    newOrderItem.className = 'order-item';
+                    newOrderItem.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/60x60?text=${encodeURIComponent(product.name)}'">
+                        <div class="order-item-info">
+                            <h4>${product.name}</h4>
+                            <p>数量：${quantity}</p>
+                        </div>
+                        <div class="order-item-price">${product.price}</div>
+                    `;
+                    
+                    orderItemsContainer.appendChild(newOrderItem);
+                }
+            });
+            
+            // 总计元素已删除，无需更新
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取商品ID和数量
+            const productIdParam = getUrlParam('id');
+            const quantityParam = getUrlParam('quantity');
+            
+            // 如果有商品ID，说明是从商品详情页直接跳转过来的
+            if (productIdParam) {
+                const productId = parseInt(productIdParam);
+                const quantity = parseInt(quantityParam) || 1;
+                
+                if (productId && !isNaN(productId) && products[productId]) {
+                    // 直接设置购物车数据，只包含当前商品
+                    const cart = {};
+                    cart[productId] = quantity;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                }
+            }
+            
+            // 直接渲染订单商品并显示
+            const orderItemsContainer = document.getElementById('order-items');
+            renderOrderItems();
+            orderItemsContainer.style.display = 'block';
+            
+            // 提交订单按钮事件
+            const checkoutBtn = document.querySelector('.btn-checkout');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 获取表单数据
+                    const orderData = {
+                        name: document.getElementById('name').value,
+                        phone: document.getElementById('phone').value,
+                        province: document.getElementById('province').value,
+                        city: document.getElementById('city').value,
+                        district: document.getElementById('district').value,
+                        address: document.getElementById('address').value,
+                        payment: document.querySelector('input[name="payment"]:checked').value,
+                        remark: document.getElementById('remark').value,
+                        cart: getCartData(),
+                        total: 0
+                    };
+                    
+                    // 计算订单总额
+                    const cart = orderData.cart;
+                    let total = 0;
+                    Object.keys(cart).forEach(productIdStr => {
+                        const productId = parseInt(productIdStr);
+                        const product = products[productId];
+                        if (product) {
+                            total += product.originalPrice * cart[productIdStr];
+                        }
+                    });
+                    orderData.total = total;
+                    
+                    // 保存订单数据到localStorage
+                    localStorage.setItem('orderData', JSON.stringify(orderData));
+                    
+                    // 跳转到支付成功页面
+                    window.location.href = 'payment-success.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript性能优化技巧 - 程序员的小店</title>
+    <meta name="description" content="详细介绍JavaScript性能优化技巧，帮助你写出更高效的代码">
+    <meta name="keywords" content="JavaScript,性能优化,编程技巧,前端开发">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link active">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <div style="display: flex; margin: 40px 0;">
+                <!-- 博客文章内容 -->
+                <div style="flex: 1; margin-right: 40px;">
+                    <div class="blog-post-header">
+                        <h2>JavaScript性能优化技巧</h2>
+                        <div class="blog-post-meta">
+                            <span>发布日期：2024-05-15</span>
+                            <span>作者：张三</span>
+                            <span>分类：前端开发</span>
+                            <span>阅读量：1234</span>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-post-content">
+                        <img src="https://via.placeholder.com/800x400?text=JavaScript" alt="JavaScript性能优化" style="width: 100%; height: auto; margin-bottom: 40px;">
+                        
+                        <h3>1. 减少DOM操作</h3>
+                        <p>DOM操作是JavaScript中最昂贵的操作之一，因此应该尽量减少DOM操作的次数。</p>
+                        <p>例如，不要在循环中频繁地更新DOM，而是应该先构建好HTML字符串，然后一次性插入到DOM中：</p>
+                        <pre><code>var html = '';
+for (var i = 0; i < 1000; i++) {
+    html += '&lt;li&gt;Item ' + i + '&lt;/li&gt;';
+}
+document.getElementById('list').innerHTML = html;</code></pre>
+                        
+                        <h3>2. 使用事件委托</h3>
+                        <p>事件委托是一种优化事件处理的技术，它利用了事件冒泡的原理，将事件处理程序绑定到父元素上，而不是每个子元素上。</p>
+                        <p>这样可以减少事件处理程序的数量，提高性能：</p>
+                        <pre><code>document.getElementById('list').addEventListener('click', function(e) {
+    if (e.target.tagName === 'LI') {
+        // 处理点击事件
+        console.log('Clicked on item:', e.target.textContent);
+    }
+});</code></pre>
+                        
+                        <h3>3. 优化循环</h3>
+                        <p>循环是JavaScript中常用的结构，优化循环可以显著提高性能。</p>
+                        <p>例如，缓存数组长度，使用正向循环而不是反向循环：</p>
+                        <pre><code>// 优化前
+for (var i = 0; i < arr.length; i++) {
+    // 处理数组元素
+}
+
+// 优化后
+var len = arr.length;
+for (var i = 0; i < len; i++) {
+    // 处理数组元素
+}</code></pre>
+                        
+                        <h3>4. 使用防抖和节流</h3>
+                        <p>防抖和节流是两种常用的性能优化技术，用于限制事件处理程序的执行频率。</p>
+                        <p>防抖（Debounce）：在事件触发n秒后才执行函数，如果在n秒内又触发了事件，则重新计时。</p>
+                        <p>节流（Throttle）：在事件触发n秒内只执行一次函数。</p>
+                        <pre><code>// 防抖函数
+function debounce(func, wait) {
+    var timeout;
+    return function() {
+        var context = this;
+        var args = arguments;
+        clearTimeout(timeout);
+        timeout = setTimeout(function() {
+            func.apply(context, args);
+        }, wait);
+    };
+}
+
+// 节流函数
+function throttle(func, wait) {
+    var lastTime = 0;
+    return function() {
+        var now = Date.now();
+        if (now - lastTime > wait) {
+            func.apply(this, arguments);
+            lastTime = now;
+        }
+    };
+}</code></pre>
+                        
+                        <h3>5. 使用Web Workers</h3>
+                        <p>Web Workers允许你在后台线程中运行JavaScript代码，这样可以避免阻塞主线程，提高页面的响应性。</p>
+                        <p>适合处理大量计算密集型任务：</p>
+                        <pre><code>// 主线程
+var worker = new Worker('worker.js');
+worker.postMessage({ data: '需要处理的数据' });
+worker.onmessage = function(e) {
+    console.log('处理结果:', e.data);
+};
+
+// worker.js
+self.onmessage = function(e) {
+    var data = e.data.data;
+    // 进行大量计算
+    var result = heavyComputation(data);
+    self.postMessage(result);
+};</code></pre>
+                    </div>
+                    
+                    <!-- 评论区 -->
+                    <div class="comments-section">
+                        <h3>评论区</h3>
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <span class="comment-author">李四</span>
+                                <span class="comment-date">2024-05-16</span>
+                            </div>
+                            <div class="comment-content">
+                                <p>这篇文章写得很好，学到了很多JavaScript性能优化的技巧。</p>
+                            </div>
+                        </div>
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <span class="comment-author">王五</span>
+                                <span class="comment-date">2024-05-17</span>
+                            </div>
+                            <div class="comment-content">
+                                <p>感谢作者的分享，这些技巧在实际项目中非常实用。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 发表评论表单 -->
+                        <form class="comment-form">
+                            <div class="form-group">
+                                <label for="comment-name">姓名 <span class="required">*</span></label>
+                                <input type="text" id="comment-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment-email">邮箱 <span class="required">*</span></label>
+                                <input type="email" id="comment-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment-content">评论内容 <span class="required">*</span></label>
+                                <textarea id="comment-content" name="content" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn">发表评论</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- 侧边栏 -->
+                <div style="width: 300px;">
+                    <!-- 作者信息 -->
+                    <div class="sidebar-widget">
+                        <h3>作者信息</h3>
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <img src="https://via.placeholder.com/80x80?text=作者" alt="作者头像" style="width: 80px; height: 80px; border-radius: 50%; margin-right: 20px;">
+                            <div>
+                                <h4>张三</h4>
+                                <p>前端开发工程师</p>
+                            </div>
+                        </div>
+                        <p>5年前端开发经验，专注于JavaScript性能优化和用户体验。</p>
+                    </div>
+                    
+                    <!-- 相关文章 -->
+                    <div class="sidebar-widget">
+                        <h3>相关文章</h3>
+                        <ul class="related-posts">
+                            <li><a href="blog-post.html">React Hooks最佳实践</a></li>
+                            <li><a href="blog-post.html">现代CSS布局技术</a></li>
+                            <li><a href="blog-post.html">Node.js微服务架构</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 标签云 -->
+                    <div class="sidebar-widget">
+                        <h3>标签云</h3>
+                        <div class="tag-cloud">
+                            <a href="#" class="tag">JavaScript</a>
+                            <a href="#" class="tag">性能优化</a>
+                            <a href="#" class="tag">前端开发</a>
+                            <a href="#" class="tag">React</a>
+                            <a href="#" class="tag">Node.js</a>
+                            <a href="#" class="tag">CSS</a>
+                            <a href="#" class="tag">Git</a>
+                            <a href="#" class="tag">Docker</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script src="../js/blog-post.js"></script>
+</body>
+</html>

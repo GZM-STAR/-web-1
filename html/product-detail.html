@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 商品详情</title>
+    <meta name="description" content="商品详情页，展示商品的详细信息">
+    <meta name="keywords" content="程序员,商品详情,机械键盘">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link active">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <h2>商品详情</h2>
+            <div class="product-detail">
+                <!-- 商品图片 -->
+                <div class="product-image">
+                    <img src="../img/商品列表/机械键盘.png" alt="机械键盘" class="product-main-img" onerror="this.onerror=null;this.src='https://via.placeholder.com/600x400?text=机械键盘'">
+                </div>
+                
+                <!-- 商品信息 -->
+                <div class="product-info">
+                    <h3>机械键盘</h3>
+                    <p class="product-price">¥299.00</p>
+                    <p>商品编号：KEY001</p>
+                    <p>库存：100件</p>
+                    <p>销量：<span class="sales-counter" data-target="1234">0</span></p>
+                    
+                    <!-- 商品描述 -->
+                    <div class="product-description">
+                        <h4>商品描述</h4>
+                        <p>这款机械键盘采用Cherry MX红轴，按键手感舒适，适合长时间编程使用。键盘采用全键无冲设计，支持自定义宏设置，让你的编程效率更高。</p>
+                        <p>键盘采用铝合金外壳，坚固耐用，同时保持了较轻的重量。背部设计有USB接口，可以方便地连接其他设备。</p>
+                    </div>
+                    
+                    <!-- 购买选项 -->
+                    <div class="product-options">
+                        <h4>购买选项</h4>
+                        <div class="form-group">
+                            <label for="quantity">数量：</label>
+                            <select id="quantity" name="quantity">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="color">颜色：</label>
+                            <select id="color" name="color">
+                                <option value="black">黑色</option>
+                                <option value="white">白色</option>
+                                <option value="red">红色</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- 购买按钮 -->
+                    <div class="product-actions">
+                        <a href="cart.html?id=1" class="btn btn-cart">加入购物车</a>
+                        <a href="checkout.html?id=1" class="btn btn-buy">立即购买</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 商品详情 -->
+        <section class="container product-specs">
+            <h3>详细参数</h3>
+            <table class="specs-table">
+                <tr>
+                    <th>参数</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>键盘类型</td>
+                    <td>机械键盘</td>
+                </tr>
+                <tr>
+                    <td>轴体</td>
+                    <td>Cherry MX红轴</td>
+                </tr>
+                <tr>
+                    <td>按键数</td>
+                    <td>104键</td>
+                </tr>
+                <tr>
+                    <td>连接方式</td>
+                    <td>USB有线</td>
+                </tr>
+                <tr>
+                    <td>背光</td>
+                    <td>RGB背光</td>
+                </tr>
+                <tr>
+                    <td>尺寸</td>
+                    <td>440mm × 140mm × 40mm</td>
+                </tr>
+                <tr>
+                    <td>重量</td>
+                    <td>1.2kg</td>
+                </tr>
+            </table>
+        </section>
+        
+        <!-- 相关推荐 -->
+        <section class="container related-products">
+            <h3>相关推荐</h3>
+            <div class="grid">
+                <div class="card">
+                    <img src="../img/商品列表/编程鼠标.png" alt="编程鼠标" class="card-img" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x200?text=编程鼠标'">
+                    <div class="card-content">
+                        <h4 class="card-title">编程鼠标</h4>
+                        <p class="card-price">¥199.00</p>
+                        <a href="product-detail.html?id=2" class="btn">查看详情</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script>
+        // 商品数据
+        const products = {
+            1: {
+                id: 1,
+                name: "机械键盘",
+                image: "../img/商品列表/机械键盘.png",
+                price: "¥299.00",
+                code: "KEY001",
+                stock: "100",
+                sales: "1234",
+                description: `这款机械键盘采用Cherry MX红轴，按键手感舒适，适合长时间编程使用。键盘采用全键无冲设计，支持自定义宏设置，让你的编程效率更高。<br><br>键盘采用铝合金外壳，坚固耐用，同时保持了较轻的重量。背部设计有USB接口，可以方便地连接其他设备。`,
+                specs: [
+                    { param: "键盘类型", value: "机械键盘" },
+                    { param: "轴体", value: "Cherry MX红轴" },
+                    { param: "按键数", value: "104键" },
+                    { param: "连接方式", value: "USB有线" },
+                    { param: "背光", value: "RGB背光" },
+                    { param: "尺寸", value: "440mm × 140mm × 40mm" },
+                    { param: "重量", value: "1.2kg" }
+                ]
+            },
+            2: {
+                id: 2,
+                name: "编程鼠标",
+                image: "../img/商品列表/编程鼠标.png",
+                price: "¥199.00",
+                code: "MOU001",
+                stock: "80",
+                sales: "892",
+                description: `这款编程鼠标专为程序员设计，配备多按键编程功能，支持自定义宏设置，让你的编程工作更加高效。鼠标采用人体工学设计，适合长时间使用。<br><br>传感器采用高精度光学传感器，分辨率可达16000 DPI，可根据需要进行调节。`,
+                specs: [
+                    { param: "鼠标类型", value: "光电鼠标" },
+                    { param: "按键数", value: "12键" },
+                    { param: "传感器", value: "光学传感器" },
+                    { param: "最大DPI", value: "16000" },
+                    { param: "连接方式", value: "USB有线" },
+                    { param: "尺寸", value: "130mm × 70mm × 40mm" },
+                    { param: "重量", value: "100g" }
+                ]
+            },
+            3: {
+                id: 3,
+                name: "JavaScript权威指南",
+                image: "../img/商品列表/JavaScript权威指南.png",
+                price: "¥89.00",
+                code: "BOOK001",
+                stock: "150",
+                sales: "2341",
+                description: `《JavaScript权威指南》是JavaScript领域的经典著作，全面介绍了JavaScript的核心概念和高级特性。本书适合想要深入学习JavaScript的程序员阅读。<br><br>最新版包含了ES6+的新特性，如箭头函数、Promise、async/await等。`,
+                specs: [
+                    { param: "书名", value: "JavaScript权威指南" },
+                    { param: "作者", value: "David Flanagan" },
+                    { param: "出版社", value: "机械工业出版社" },
+                    { param: "出版日期", value: "2020年1月" },
+                    { param: "页数", value: "987页" },
+                    { param: "ISBN", value: "9787111643423" }
+                ]
+            },
+            4: {
+                id: 4,
+                name: "4K显示器",
+                image: "../img/商品列表/4K显示器.png",
+                price: "¥2999.00",
+                code: "MON001",
+                stock: "50",
+                sales: "342",
+                description: `这款4K显示器采用IPS面板，分辨率达到3840×2160，色彩还原度高，适合设计和编程使用。显示器支持HDR10，提供更好的视觉体验。<br><br>接口包括HDMI 2.0、DisplayPort 1.4等，可以连接多种设备。`,
+                specs: [
+                    { param: "显示器类型", value: "4K显示器" },
+                    { param: "面板类型", value: "IPS" },
+                    { param: "分辨率", value: "3840×2160" },
+                    { param: "屏幕尺寸", value: "27英寸" },
+                    { param: "刷新率", value: "60Hz" },
+                    { param: "响应时间", value: "5ms" }
+                ]
+            },
+            5: {
+                id: 5,
+                name: "编程笔记本",
+                image: "../img/商品列表/编程笔记本.png",
+                price: "¥8999.00",
+                code: "LAP001",
+                stock: "30",
+                sales: "156",
+                description: `这款编程笔记本采用高性能处理器，配备16GB内存和512GB SSD，运行流畅，适合长时间编程使用。屏幕采用15.6英寸IPS面板，分辨率达到1920×1080。<br><br>笔记本采用全金属机身，坚固耐用，同时保持了较轻的重量。`,
+                specs: [
+                    { param: "处理器", value: "Intel i7-10750H" },
+                    { param: "内存", value: "16GB DDR4" },
+                    { param: "硬盘", value: "512GB SSD" },
+                    { param: "屏幕尺寸", value: "15.6英寸" },
+                    { param: "分辨率", value: "1920×1080" },
+                    { param: "显卡", value: "NVIDIA GTX 1650 Ti" }
+                ]
+            },
+            6: {
+                id: 6,
+                name: "专业IDE",
+                image: "../img/商品列表/专业IDE.png",
+                price: "¥1999.00",
+                code: "IDE001",
+                stock: "无限",
+                sales: "876",
+                description: `这款专业IDE提供了丰富的编程工具和功能，支持多种编程语言，如JavaScript、Python、Java等。IDE采用智能代码补全技术，可以提高编程效率。<br><br>IDE还支持版本控制、调试、测试等功能，是程序员的得力助手。`,
+                specs: [
+                    { param: "软件名称", value: "专业IDE" },
+                    { param: "支持语言", value: "JavaScript、Python、Java等" },
+                    { param: "操作系统", value: "Windows、macOS、Linux" },
+                    { param: "版本", value: "2023.1" },
+                    { param: "授权方式", value: "终身授权" }
+                ]
+            }
+        };
+
+        // 获取URL参数
+        function getUrlParam(name) {
+            const reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)');
+            const r = window.location.search.substr(1).match(reg);
+            if (r != null) return decodeURIComponent(r[2]);
+            return null;
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取商品ID
+            const productIdStr = getUrlParam('id');
+            const productId = parseInt(productIdStr);
+            
+            // 如果有商品ID，显示该商品
+            if (productId && !isNaN(productId) && products[productId]) {
+                const product = products[productId];
+                
+                // 更新页面标题
+                document.title = `程序员的小店 - ${product.name}`;
+                
+                // 更新商品图片
+                const productImg = document.querySelector('.product-main-img');
+                if (productImg) {
+                    productImg.src = product.image;
+                    productImg.alt = product.name;
+                    productImg.onerror = function() {
+                        this.onerror = null;
+                        this.src = `https://via.placeholder.com/600x400?text=${encodeURIComponent(product.name)}`;
+                    };
+                }
+                
+                // 更新商品信息
+                const productTitle = document.querySelector('.product-info h3');
+                const productPrice = document.querySelector('.product-price');
+                const productCode = document.querySelector('.product-info p:nth-child(3)');
+                const productStock = document.querySelector('.product-info p:nth-child(4)');
+                const salesCounter = document.querySelector('.sales-counter');
+                
+                if (productTitle) productTitle.textContent = product.name;
+                if (productPrice) productPrice.textContent = product.price;
+                if (productCode) productCode.textContent = `商品编号：${product.code}`;
+                if (productStock) productStock.textContent = `库存：${product.stock}件`;
+                if (salesCounter) {
+                    salesCounter.dataset.target = product.sales;
+                    salesCounter.textContent = product.sales;
+                }
+                
+                // 更新商品描述
+                const productDescription = document.querySelector('.product-description p:nth-child(2)');
+                if (productDescription) {
+                    productDescription.innerHTML = product.description;
+                }
+                
+                // 更新详细参数
+                const specsTable = document.querySelector('.specs-table');
+                if (specsTable) {
+                    // 清空现有行
+                    const rows = specsTable.querySelectorAll('tr:not(:first-child)');
+                    rows.forEach(row => row.remove());
+                    
+                    // 添加新行
+                    product.specs.forEach(spec => {
+                        const newRow = document.createElement('tr');
+                        newRow.innerHTML = `
+                            <td>${spec.param}</td>
+                            <td>${spec.value}</td>
+                        `;
+                        specsTable.appendChild(newRow);
+                    });
+                }
+                
+                // 更新购买按钮链接（动态获取数量）
+                const cartButton = document.querySelector('.btn-cart');
+                const buyButton = document.querySelector('.btn-buy');
+                const quantitySelect = document.getElementById('quantity');
+                
+                // 动态更新购物车按钮链接，包含数量参数
+                function updateCartButton() {
+                    const quantity = quantitySelect.value;
+                    if (cartButton) cartButton.href = `cart.html?id=${product.id}&quantity=${quantity}`;
+                    if (buyButton) buyButton.href = `checkout.html?id=${product.id}&quantity=${quantity}`;
+                }
+                
+                // 初始更新
+                updateCartButton();
+                
+                // 监听数量变化
+                if (quantitySelect) {
+                    quantitySelect.addEventListener('change', updateCartButton);
+                }
+            } else {
+                // 如果没有商品ID或商品不存在，显示错误信息
+                const mainContent = document.querySelector('main');
+                if (mainContent) {
+                    mainContent.innerHTML = `
+                        <section class="container">
+                            <h2>商品不存在</h2>
+                            <p>您访问的商品不存在或已下架，请返回<a href="products.html">商品列表</a>查看其他商品。</p>
+                        </section>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 页面不存在</title>
+    <meta name="description" content="404页面，展示页面不存在的提示和动画">
+    <meta name="keywords" content="程序员,404,页面不存在,错误页面">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+    <!-- 背景音乐 -->
+    <audio id="background-music" loop>
+        <source src="media/background.ogg" type="audio/ogg">
+        您的浏览器不支持音频元素。
+    </think_never_used_51bce0c785ca2f68081bfa7d91973934>
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <div class="error-page">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <!-- 404 GIF动画 -->
+                    <div class="error-gif">
+                        <img src="https://via.placeholder.com/200x200?text=404+GIF" alt="404错误" style="width: 200px; height: 200px;">
+                    </div>
+                    <h1 class="error-code">404</h1>
+                    <h2>页面不存在</h2>
+                    <p>抱歉，您访问的页面不存在或已被移除。</p>
+                </div>
+                
+                <!-- 错误原因 -->
+                <div class="error-reasons">
+                    <h3>可能的原因：</h3>
+                    <ul>
+                        <li>输入的网址有误</li>
+                        <li>页面已被删除或移动</li>
+                        <li>网络连接问题</li>
+                        <li>程序员正在修复bug...</li>
+                    </ul>
+                </div>
+                
+                <!-- 操作建议 -->
+                <div class="error-suggestions">
+                    <h3>您可以：</h3>
+                    <div class="suggestion-buttons">
+                        <a href="index.html" class="btn">返回首页</a>
+                        <a href="products.html" class="btn btn-secondary">浏览商品</a>
+                        <a href="contact.html" class="btn btn-secondary">联系我们</a>
+                    </div>
+                </div>
+                
+                <!-- 代码雨效果 -->
+                <div class="code-rain-info">
+                    <p>正在执行错误修复程序...</p>
+                    <canvas id="mini-code-rain" width="300" height="200"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // 小型代码雨效果
+        window.addEventListener('load', function() {
+            var canvas = document.getElementById('mini-code-rain');
+            var ctx = canvas.getContext('2d');
+            var width = canvas.width;
+            var height = canvas.height;
+            var fontSize = 14;
+            var columns = Math.floor(width / fontSize);
+            var drops = [];
+            var text = "01abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            
+            // 初始化雨滴位置
+            for (var i = 0; i < columns; i++) {
+                drops[i] = 1;
+            }
+            
+            function draw() {
+                // 绘制半透明背景
+                ctx.fillStyle = 'rgba(30, 30, 30, 0.05)';
+                ctx.fillRect(0, 0, width, height);
+                
+                // 绘制字符
+                ctx.fillStyle = '#00D4AA';
+                ctx.font = fontSize + 'px Arial';
+                
+                for (var i = 0; i < drops.length; i++) {
+                    // 随机字符
+                    var char = text[Math.floor(Math.random() * text.length)];
+                    
+                    // 绘制字符
+                    ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+                    
+                    // 移动雨滴
+                    if (drops[i] * fontSize > height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    
+                    drops[i]++;
+                }
+            }
+            
+            // 动画循环
+            setInterval(draw, 33);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程序员的小店 - 购物车</title>
+    <meta name="description" content="购物车页面，展示已添加的商品和结算功能">
+    <meta name="keywords" content="程序员,购物车,结算">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 代码雨Canvas -->
+    <canvas id="code-rain"></canvas>
+
+    <!-- 背景音乐 -->
+    <audio id="background-music" loop>
+        <source src="../media/background.ogg" type="audio/ogg">
+        您的浏览器不支持音频元素。
+     </audio>
+
+    <!-- 页头 -->
+    <header>
+        <div class="container">
+            <h1>程序员的小店</h1>
+            <p>为程序员提供优质的商品和服务</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CoderShop</a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html" class="nav-link">商品列表</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="products.html#hardware" class="nav-link">硬件设备</a></li>
+                        <li class="dropdown-item"><a href="products.html#software" class="nav-link">软件工具</a></li>
+                        <li class="dropdown-item"><a href="products.html#books" class="nav-link">技术书籍</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">技术博客</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">关于我们</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <section class="container">
+            <h2>购物车</h2>
+            
+            <!-- 购物车商品列表 -->
+            <div id="cart-items-container" style="margin: 40px 0;">
+                <!-- 动态生成购物车商品 -->
+            </div>
+            
+            <!-- 空购物车提示 -->
+            <div id="empty-cart" style="text-align: center; margin: 40px 0; display: none;">
+                <h3>购物车是空的</h3>
+                <p>快去挑选心仪的商品吧！</p>
+                <a href="products.html" class="btn">去购物</a>
+            </div>
+            
+            <!-- 购物车摘要 -->
+            <div id="cart-summary" style="border: 1px solid #ddd; border-radius: var(--border-radius); padding: 20px; margin: 40px 0;">
+                <a href="checkout.html" class="btn" style="display: block; text-align: center;">去结算</a>
+            </div>
+            
+            <!-- 继续购物 -->
+            <div style="text-align: center; margin: 40px 0;">
+                <a href="products.html" class="btn">继续购物</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>程序员的小店致力于为广大程序员提供优质的商品和服务，让编程生活更加美好。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="products.html">商品列表</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                        <li><a href="download.html">下载专区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li>邮箱：info@codershop.com</li>
+                        <li>QQ群：123456789</li>
+                        <li>微信：codershop</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 程序员的小店. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="back-to-top">↑</button>
+
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script>
+        // 商品数据
+        const products = {
+            1: {
+                id: 1,
+                name: "机械键盘",
+                image: "../img/商品列表/机械键盘.png",
+                description: "Cherry MX红轴，全键无冲",
+                price: "¥299.00",
+                originalPrice: 299.00
+            },
+            2: {
+                id: 2,
+                name: "编程鼠标",
+                image: "../img/商品列表/编程鼠标.png",
+                description: "多按键编程，自定义宏",
+                price: "¥199.00",
+                originalPrice: 199.00
+            },
+            3: {
+                id: 3,
+                name: "JavaScript权威指南",
+                image: "../img/商品列表/JavaScript权威指南.png",
+                description: "JavaScript经典著作",
+                price: "¥89.00",
+                originalPrice: 89.00
+            },
+            4: {
+                id: 4,
+                name: "4K显示器",
+                image: "../img/商品列表/4K显示器.png",
+                description: "高分辨率显示器，代码更清晰",
+                price: "¥2999.00",
+                originalPrice: 2999.00
+            },
+            5: {
+                id: 5,
+                name: "编程笔记本",
+                image: "../img/商品列表/编程笔记本.png",
+                description: "高性能笔记本，适合编程开发",
+                price: "¥8999.00",
+                originalPrice: 8999.00
+            },
+            6: {
+                id: 6,
+                name: "专业IDE",
+                image: "../img/商品列表/专业IDE.png",
+                description: "全功能集成开发环境",
+                price: "¥1999.00",
+                originalPrice: 1999.00
+            }
+        };
+
+        // 获取URL参数
+        function getUrlParam(name) {
+            const reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)');
+            const r = window.location.search.substr(1).match(reg);
+            if (r != null) return decodeURIComponent(r[2]);
+            return null;
+        }
+
+        // 从localStorage获取购物车数据
+        function getCartData() {
+            try {
+                const cartData = localStorage.getItem('cart');
+                return cartData ? JSON.parse(cartData) : {};
+            } catch (e) {
+                console.error('获取购物车数据失败:', e);
+                return {};
+            }
+        }
+
+        // 保存购物车数据到localStorage
+        function saveCartData(cart) {
+            try {
+                localStorage.setItem('cart', JSON.stringify(cart));
+            } catch (e) {
+                console.error('保存购物车数据失败:', e);
+            }
+        }
+
+        // 添加商品到购物车
+        function addToCart(productId, quantity = 1) {
+            console.log('添加商品到购物车:', productId, quantity);
+            // 确保productId作为字符串存储在localStorage中
+            const productIdStr = productId.toString();
+            
+            // 获取当前URL，检查是否是从商品详情页跳转过来
+            const isFromDetail = window.location.search.includes('id=');
+            console.log('是否从商品详情页跳转:', isFromDetail);
+            
+            let cart = {};
+            if (isFromDetail) {
+                // 如果是从商品详情页跳转过来，只添加当前商品，替换现有购物车
+                cart[productIdStr] = quantity;
+            } else {
+                // 否则，获取现有购物车数据
+                cart = getCartData();
+                if (cart[productIdStr]) {
+                    cart[productIdStr] += quantity;
+                } else {
+                    cart[productIdStr] = quantity;
+                }
+            }
+            
+            console.log('更新后购物车数据:', cart);
+            saveCartData(cart);
+            renderCart();
+        }
+
+        // 从购物车删除商品
+        function removeFromCart(productId) {
+            // 确保productId作为字符串处理
+            const productIdStr = productId.toString();
+            const cart = getCartData();
+            delete cart[productIdStr];
+            saveCartData(cart);
+            renderCart();
+        }
+
+        // 渲染购物车
+        function renderCart() {
+            const cart = getCartData();
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const emptyCart = document.getElementById('empty-cart');
+            const cartSummary = document.getElementById('cart-summary');
+            
+            console.log('渲染购物车，当前购物车数据:', cart);
+            
+            // 清空购物车容器
+            cartItemsContainer.innerHTML = '';
+            
+            // 检查购物车是否为空
+            if (Object.keys(cart).length === 0) {
+                emptyCart.style.display = 'block';
+                cartSummary.style.display = 'none';
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            cartSummary.style.display = 'block';
+            
+            // 渲染购物车商品
+            Object.keys(cart).forEach(productIdStr => {
+                // 将字符串productId转换为数字，与products对象的键匹配
+                const productId = parseInt(productIdStr);
+                const product = products[productId];
+                if (product) {
+                    const quantity = cart[productIdStr];
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.dataset.productId = productId;
+                    cartItem.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/100x100?text=${encodeURIComponent(product.name)}'">
+                        <div class="cart-item-info">
+                            <h4>${product.name}</h4>
+                            <p>${product.description}</p>
+                        </div>
+                        <div class="cart-item-price">${product.price}</div>
+                        <div class="cart-item-quantity">数量：${quantity}</div>
+                        <button class="btn" style="background-color: #ff4444;" onclick="removeFromCart(${productId})">删除</button>
+                    `;
+                    cartItemsContainer.appendChild(cartItem);
+                }
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('页面加载完成，开始处理购物车');
+            // 获取商品ID和数量
+            const url = window.location.href;
+            console.log('当前URL:', url);
+            
+            const productIdParam = getUrlParam('id');
+            const quantityParam = getUrlParam('quantity');
+            console.log('URL参数 - productId:', productIdParam, 'quantity:', quantityParam);
+            
+            const productId = parseInt(productIdParam);
+            const quantity = parseInt(quantityParam) || 1;
+            console.log('处理后参数 - productId:', productId, 'quantity:', quantity);
+            
+            // 如果有商品ID，说明是从商品详情页跳转过来的
+            if (productId && !isNaN(productId) && products[productId]) {
+                console.log('从商品详情页跳转过来，添加商品到购物车:', productId, quantity);
+                
+                // 直接设置购物车数据，只包含当前商品
+                const cart = {};
+                const productIdStr = productId.toString();
+                cart[productIdStr] = quantity;
+                saveCartData(cart);
+                
+                // 渲染购物车
+                renderCart();
+            } else {
+                console.log('没有有效的商品ID，渲染购物车');
+                // 否则渲染购物车
+                renderCart();
+            }
+        });
+    </script>
+</body>
+</html>
